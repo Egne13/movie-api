@@ -1,0 +1,51 @@
+package com.egne.moviesapi.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Past;
+
+import java.time.LocalDate;
+
+@Entity                               // JPA tabel
+public class Actor {
+
+ @Id
+ @GeneratedValue(strategy = GenerationType.IDENTITY)    //primaarvõti
+ private Long id;
+ 
+ @NotBlank                                          // nimi ei tohi olla tühi
+ @Column(nullable = false)
+ private String name;
+
+ @Past                                           // sünnikuupäev peab olema minevikus   
+ @Column(nullable = false)
+ private LocalDate birthDate;                   // ISO-8601 kuupäev
+
+ public Actor(){
+ }
+
+ public Long getId(){
+    return id;
+ }
+
+ public String getName(){
+    return name;
+ }
+
+ public LocalDate getBirthDate(){
+    return birthDate;
+ }
+
+ public void setId(Long id){
+    this.id = id;
+ }
+
+ public void setName(String name){
+    this.name = name;
+ }
+
+ public void setBirthDate(LocalDate birthDate){
+    this.birthDate = birthDate;
+ }
+    
+}
