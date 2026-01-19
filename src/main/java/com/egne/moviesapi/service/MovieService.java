@@ -14,12 +14,12 @@ public class MovieService {
     public MovieService(MovieRepository movieRepository){
         this.movieRepository = movieRepository;
     }
-
+// Kui need on olemas, töötab ka controller
     public List<Movie> getAllMovies(){       // küsib andmebaasist kõik filmid
         return movieRepository.findAll();
     }
 
-    public Movie creatMovie(Movie movie){    // salvestab filmi ja tagastab salvestatud objekti koos id-ga
+    public Movie createMovie(Movie movie){    // salvestab filmi ja tagastab salvestatud objekti koos id-ga
         return movieRepository.save(movie);
     }
     
