@@ -1,0 +1,55 @@
+package com.egne.moviesapi.entity;
+
+import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+
+
+@Entity
+public class Movie {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank
+    @Column(nullable = false)
+    private String title;
+
+    @Min(1888)
+    @Column(nullable = false)
+    private Integer releaseYear;
+
+    @Min(1)
+    @Column(nullable = false)
+    private Integer duration;
+
+    public Long getId(){           //getterid ja setterid
+        return id;
+    }
+    
+    public String getTitle(){
+        return title;
+    }
+
+    public void setTitle(String title){
+        this.title = title;
+    }
+
+    public Integer getReleaseYear(){
+        return releaseYear;
+    }
+
+    public void setReleaseYear(Integer releaseYear){
+        this.releaseYear = releaseYear;
+    }
+
+    public Integer getDuration(){
+        return duration;
+    }
+
+    public void setDuration(Integer duration){
+        this.duration = duration;
+    }
+
+}
