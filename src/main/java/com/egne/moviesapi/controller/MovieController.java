@@ -29,5 +29,11 @@ public class MovieController {
     public Movie createMovie(@RequestBody Movie movie){   //RequestBody ütleb Springile- Võta JSON body ja tee sellest Movie objekt
         return movieService.createMovie(movie);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)                //olemas film kustutakse ja vastus 204
+    public void deleteMovie(@PathVariable Long id){
+        movieService.deleteMovie(id);
+    }
     
 }

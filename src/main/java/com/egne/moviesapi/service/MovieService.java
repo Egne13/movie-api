@@ -22,5 +22,12 @@ public class MovieService {
     public Movie createMovie(Movie movie){    // salvestab filmi ja tagastab salvestatud objekti koos id-ga
         return movieRepository.save(movie);
     }
+
+    public void deleteMovie(Long id){         // kustutamine
+        if (!movieRepository.existsById(id)){
+            throw new RuntimeException("Movie not found with id" + id);
+        }
+        movieRepository.deleteById(id);
+    }
     
 }
