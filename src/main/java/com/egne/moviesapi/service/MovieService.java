@@ -3,6 +3,7 @@ package com.egne.moviesapi.service;
 import com.egne.moviesapi.entity.Movie;
 import com.egne.moviesapi.repository.MovieRepository;
 import org.springframework.stereotype.Service;
+import com.egne.moviesapi.exception.ResourceNotFoundException;
 
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class MovieService {
 
     public void deleteMovie(Long id){         // kustutamine
         if (!movieRepository.existsById(id)){
-            throw new RuntimeException("Movie not found with id" + id);
+            throw new ResourceNotFoundException("Movie not found with id " + id);
         }
         movieRepository.deleteById(id);
     }
