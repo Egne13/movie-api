@@ -35,5 +35,13 @@ public class MovieController {
     public void deleteMovie(@PathVariable Long id){
         movieService.deleteMovie(id);
     }
+
+    @PatchMapping("/{id}")                         //PATCH päring sellele URL-ile
+    public Movie updateMovie(
+        @PathVariable Long id,                   //võtab id URL-ist
+        @RequestBody Movie updatedMovie
+    ){
+        return movieService.updateMovie(id, updatedMovie);
+    }
     
 }

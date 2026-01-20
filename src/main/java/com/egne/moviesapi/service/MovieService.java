@@ -30,5 +30,26 @@ public class MovieService {
         }
         movieRepository.deleteById(id);
     }
+
+    public Movie updateMovie(Long id, Movie updatedMovie){
+
+        Movie existingMovie = movieRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException(
+            "Movie not found with id " + id));
+
+            if (updatedMovie.getTitle() != null){                     //muudame ainult seda, mis tuli-- if(...)!=null, mis ei tulnud jääb samaks
+                existingMovie.setTitle(updatedMovie.getTitle());
+            }
+
+            if (updatedMovie.getReleaseYear() != null){
+                existingMovie.setReleaseYear(updatedMovie.getReleaseYear());
+            }
+
+            if (updatedMovie.getDuration() != null){
+                existingMovie.setDuration(updatedMovie.getDuration());
+            }
+
+            return movieRepository.save(existingMovie);
+    }
     
 }
