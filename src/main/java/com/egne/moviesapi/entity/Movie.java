@@ -4,6 +4,9 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
+import java.util.List;
+import java.util.ArrayList;
+
 
 @Entity
 public class Movie {
@@ -51,5 +54,13 @@ public class Movie {
     public void setDuration(Integer duration){
         this.duration = duration;
     }
+
+    @ManyToMany                          //palju filme <-> palju zanre
+    @JoinTable(                          //luuakse vahetabel (movie_genres), JoinTable on ainult ühel pool 
+        name = "movie_genres",
+        joinColumns = @JoinColumn(name = "movie_id"),
+        inverseJoinColumns = @JoinColumn(name = "genre_id")
+    )
+    private List<Genre> genres = new ArrayList<>();    //muidu tuleb NullPointerException
 
 }

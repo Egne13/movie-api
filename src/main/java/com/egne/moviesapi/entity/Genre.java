@@ -3,6 +3,10 @@ package com.egne.moviesapi.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity                                                 
 public class Genre {
@@ -34,4 +38,8 @@ public class Genre {
     public void setName(String name) {
         this.name = name;
     }
+
+    @ManyToMany(mappedBy = "genres")        //Movie on seose omanik
+    @JsonIgnore
+    private List<Movie> movies = new ArrayList<>();
 }
