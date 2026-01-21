@@ -4,8 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
-import java.util.List;
-import java.util.ArrayList;
+import java.util.Set;
+import java.util.HashSet;
 
 
 @Entity
@@ -61,6 +61,15 @@ public class Movie {
         joinColumns = @JoinColumn(name = "movie_id"),
         inverseJoinColumns = @JoinColumn(name = "genre_id")
     )
-    private List<Genre> genres = new ArrayList<>();    //muidu tuleb NullPointerException
+    private Set<Genre> genres = new HashSet<>();    //muidu tuleb NullPointerException
+
+    public Set<Genre> getGenres(){
+        return genres;
+    }
+
+    public void setGenres(Set<Genre> genres){
+        this.genres = genres;
+    }
+
 
 }

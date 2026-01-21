@@ -43,5 +43,14 @@ public class MovieController {
     ){
         return movieService.updateMovie(id, updatedMovie);
     }
+
+    @PutMapping("/{movieId}/genres/{genreId}")   //URL-s on kaks väärtust
+    public Movie addGenreToMovie(
+        @PathVariable Long movieId,               //Spring võtab 1 väärtuse URL-st ja paneb siia
+        @PathVariable Long genreId                // Spring võtab 2 väärtuse URL-st ja paneb siia
+    ){
+        return movieService.addGenreToMovie(movieId, genreId);
+    }
+
     
 }

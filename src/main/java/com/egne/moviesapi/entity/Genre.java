@@ -3,7 +3,7 @@ package com.egne.moviesapi.entity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnore;    //vältida JSON infinite loop
 
 import java.util.ArrayList;
 import java.util.List;
