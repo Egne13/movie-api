@@ -2,7 +2,6 @@ package com.egne.moviesapi.controller;
 
 import com.egne.moviesapi.entity.Actor;
 import com.egne.moviesapi.service.ActorService;
-import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,15 +17,39 @@ public class ActorController {
         this.actorService = actorService;
     }
 
-    @PostMapping
+    @PostMapping                               //POST- loo uus näitleja
     @ResponseStatus(HttpStatus.CREATED)
-    public Actor create(@Valid @RequestBody Actor actor){
-        return actorService.create(actor);
+    public Actor createActor(@RequestBody Actor actor){
+        return actorService.createActor(actor);
     }
 
-    @GetMapping
-    public List<Actor> getAll(){
-        return actorService.getAll();
+    @GetMapping                                //GET- kõik näitlejad
+    public List<Actor> getAllActors(){
+        return actorService.getAllActors();
     }
+
+    @GetMapping("/{id}")                       //GET- üks näitleja ID järgi
+    public Actor getActor(@PathVariable Long id){
+        return actorService.getActorById(id);
+    }
+
+    @PatchMapping("/{id}")                    //Patch- osaline uuendus
+    public Actor updateActor(@PathVariable Long id, @RequestBody Actor actor){
+        return actorService.updateActor(id, actor);
+    }
+
+    @DeleteMapping("/{id}")                   //DELETE
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteActor(@PathVariable Long id){
+        actorService.deleteActor(id);
+    }
+
+    @PostMapping("/{actorId}/movies/{movieId}")  //ADD Actor <-> Movie seos
+    public Actor addMovieToActor(
+        @PathVariable Long actorId,
+        @PathVariable Long movieId
+    ){
+        return actorService.addMovieToActor(actorId, movieId);
+    }     
 
 }

@@ -1,7 +1,9 @@
 package com.egne.moviesapi.service;
 
 import com.egne.moviesapi.entity.Actor;
+import com.egne.moviesapi.entity.Movie;
 import com.egne.moviesapi.repository.ActorRepository;
+import com.egne.moviesapi.repository.MovieRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,17 +13,60 @@ import java.util.List;
 public class ActorService {
 
     private final ActorRepository actorRepository;
+    private final MovieRepository movieRepository;
 
-    public ActorService(ActorRepository actorRepository){
+                  //konstruktor dependensy injection
+    public ActorService(ActorRepository actorRepository, MovieRepository movieRepository){
         this.actorRepository = actorRepository;
+        this.movieRepository = movieRepository;
     }
 
-    public Actor create(Actor actor){
+                  //CREAT- lisa uus näitleja
+    public Actor createActor(Actor actor){
         return actorRepository.save(actor);
     }
 
-    public List<Actor> getAll(){
+                  //READ- kõik näitlejad
+    public List<Actor> getAllActors(){
         return actorRepository.findAll();
     }
+
+                  //READ- üks näitleja ID järgi
+    public Actor getActorById(Long id){
+        return actorRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Actor not found with id " +id));
+    }  
+    
+                  //PATCH- osaline uuendus
+    public Actor updateActor(Long id, Actor updatedActor){
+        Actor existingActor = getActorById(id);
+
+        if (updatedActor.getName() != null){
+            existingActor.setName(updatedActor.getName());
+        }
+
+        if(updatedActor.getBirthDate() != null){
+            existingActor.setBirthDate(updatedActor.getBirthDate());
+        }
+
+        return actorRepository.save(existingActor);
+    }  
+    
+                   //DELETE
+    public void deleteActor(Long id){
+        Actor actor = getActorById(id);
+        actorRepository.delete(actor);
+    }
+
+                   // ADD Actor <-> Movie seos
+    public Actor addMovieToActor(Long actorId, Long movieId){
+        Actor actor = getActorById(actorId);
+        Movie movie = movieRepository.findById(movieId)
+        .orElseThrow(() -> new RuntimeException("Movie not found with id " + movieId));
+
+        actor.getMovies().add(movie);    //see lisab seose
+        return actorRepository.save(actor);
+
+    }               
     
 }

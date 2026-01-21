@@ -6,6 +6,9 @@ import jakarta.validation.constraints.Past;
 
 import java.time.LocalDate;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity                               // JPA tabel
 public class Actor {
 
@@ -21,9 +24,12 @@ public class Actor {
  @Column(nullable = false)
  private LocalDate birthDate;                   // ISO-8601 kuupäev
 
+ @ManyToMany(mappedBy = "actors")
+ private Set<Movie> movies = new HashSet<>();
+
  public Actor(){
  }
-
+                                                //getterid ja setterid
  public Long getId(){
     return id;
  }
@@ -46,6 +52,14 @@ public class Actor {
 
  public void setBirthDate(LocalDate birthDate){
     this.birthDate = birthDate;
+ }
+
+ public Set<Movie> getMovies(){
+   return movies;
+ }
+
+ public void setMovies(Set<Movie> movies){
+   this.movies = movies;
  }
     
 }
