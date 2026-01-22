@@ -55,8 +55,27 @@ public class ActorService {
     }  
     
                    //DELETE
-    public void deleteActor(Long id){
-        Actor actor = getActorById(id);
+    public void deleteActor(Long id, boolean force){
+        Actor actor = actorRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException(
+            "Actor not found with id " +id
+        ));
+
+        if (!force && !actor.getMovies().isEmpty()){
+            throw new IllegalStateException(
+                "Cannot delete actor '" + actor.getName() +
+                "' because they are associated with " +
+            actor.getMovies().size() + " movies"
+            );
+        }
+
+        if (force){
+            for (Movie movie : actor.getMovies()){
+                movie.getActors().remove(actor);
+            }
+            actor.getMovies().clear();
+        }
+        
         actorRepository.delete(actor);
     }
 

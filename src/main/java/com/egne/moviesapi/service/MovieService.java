@@ -1,6 +1,7 @@
 package com.egne.moviesapi.service;
 
 import com.egne.moviesapi.entity.Movie;
+import com.egne.moviesapi.entity.Actor;
 import com.egne.moviesapi.entity.Genre;
 import com.egne.moviesapi.repository.MovieRepository;
 import com.egne.moviesapi.repository.GenreRepository;
@@ -29,11 +30,33 @@ public class MovieService {
         return movieRepository.save(movie);
     }
 
-    public void deleteMovie(Long id){         // kustutamine
-        if (!movieRepository.existsById(id)){
-            throw new ResourceNotFoundException("Movie not found with id " + id);
+    public void deleteMovie(Long id, boolean force){         // kustutamine
+        Movie movie = movieRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException(
+            "Movie not found with id " + id
+        ));
+
+        if (!force && (!movie.getGenres().isEmpty() || !movie.getActors().isEmpty())){
+            throw new IllegalStateException(
+               "Cannot delete movie '" + movie.getTitle() +
+               "' because it has associated genres or actors"  
+            );
         }
-        movieRepository.deleteById(id);
+
+        if (force){
+
+            for (Genre genre : movie.getGenres()){
+                genre.getMovies().remove(movie);
+            }
+            movie.getGenres().clear();
+
+            for (Actor actor : movie.getActors()){
+                actor.getMovies().remove(movie);
+            }
+            movie.getActors().clear();
+        }
+
+        movieRepository.delete(movie);
     }
 
     public Movie updateMovie(Long id, Movie updatedMovie){

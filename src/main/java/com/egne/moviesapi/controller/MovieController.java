@@ -31,9 +31,12 @@ public class MovieController {
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)                //olemas film kustutakse ja vastus 204
-    public void deleteMovie(@PathVariable Long id){
-        movieService.deleteMovie(id);
+    @ResponseStatus(HttpStatus.NO_CONTENT)                //olemas film kustutakse 
+    public void deleteMovie(
+        @PathVariable Long id,
+        @RequestParam(defaultValue = "false") boolean force
+    ){ 
+        movieService.deleteMovie(id, force);
     }
 
     @PatchMapping("/{id}")                         //PATCH päring sellele URL-ile

@@ -47,8 +47,11 @@ public class ActorController {
 
     @DeleteMapping("/{id}")                   //DELETE
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteActor(@PathVariable Long id){
-        actorService.deleteActor(id);
+    public void deleteActor(
+        @PathVariable Long id,
+        @RequestParam(defaultValue = "false") boolean force
+    ){   
+    actorService.deleteActor(id, force);
     }
 
     @PostMapping("/{actorId}/movies/{movieId}")  //ADD Actor <-> Movie seos
