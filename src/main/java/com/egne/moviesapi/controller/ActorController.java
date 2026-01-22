@@ -1,11 +1,13 @@
 package com.egne.moviesapi.controller;
 
 import com.egne.moviesapi.entity.Actor;
+import com.egne.moviesapi.entity.Movie;
 import com.egne.moviesapi.service.ActorService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 @RestController                            //ütleb Springile, see klass võtab vastu HTTP päringu JSON
 @RequestMapping("/api/actors")
@@ -29,8 +31,13 @@ public class ActorController {
     }
 
     @GetMapping("/{id}")                       //GET- üks näitleja ID järgi
-    public Actor getActor(@PathVariable Long id){
+    public Actor getActorById(@PathVariable Long id){
         return actorService.getActorById(id);
+    }
+
+    @GetMapping("/{id}/movies")                 //võta URL-st id ja küsi service-lt selle näitleja filmid
+    public Set<Movie> getMoviesByActor(@PathVariable Long id){
+        return actorService.getMoviesByActor(id);
     }
 
     @PatchMapping("/{id}")                    //Patch- osaline uuendus

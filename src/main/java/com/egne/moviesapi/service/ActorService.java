@@ -2,11 +2,13 @@ package com.egne.moviesapi.service;
 
 import com.egne.moviesapi.entity.Actor;
 import com.egne.moviesapi.entity.Movie;
+import com.egne.moviesapi.exception.ResourceNotFoundException;
 import com.egne.moviesapi.repository.ActorRepository;
 import com.egne.moviesapi.repository.MovieRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Set;
 
 
 @Service                            // et controller ei räägiks otse andmebaasiga, sellepärast service
@@ -34,7 +36,7 @@ public class ActorService {
                   //READ- üks näitleja ID järgi
     public Actor getActorById(Long id){
         return actorRepository.findById(id)
-        .orElseThrow(() -> new RuntimeException("Actor not found with id " +id));
+        .orElseThrow(() -> new ResourceNotFoundException("Actor not found with id " +id));
     }  
     
                   //PATCH- osaline uuendus
@@ -67,6 +69,13 @@ public class ActorService {
         actor.getMovies().add(movie);    //see lisab seose
         return actorRepository.save(actor);
 
-    }               
+    }   
+    
+    public Set<Movie> getMoviesByActor(Long id){
+        Actor actor = actorRepository.findById(id)
+        .orElseThrow(() -> new ResourceNotFoundException("Actor not found with id " + id));
+
+        return actor.getMovies();
+    }
     
 }

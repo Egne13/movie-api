@@ -27,6 +27,10 @@ public class Actor {
  @ManyToMany(mappedBy = "actors")
  private Set<Movie> movies = new HashSet<>();
 
+ public Set<Movie> getMovies(){
+   return movies;
+ }
+
  public Actor(){
  }
                                                 //getterid ja setterid
@@ -52,10 +56,6 @@ public class Actor {
 
  public void setBirthDate(LocalDate birthDate){
     this.birthDate = birthDate;
- }
-
- public Set<Movie> getMovies(){
-   return movies;
  }
 
  public void setMovies(Set<Movie> movies){

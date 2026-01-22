@@ -5,6 +5,10 @@ import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 
 import java.util.Set;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
 import java.util.HashSet;
 
 
@@ -69,6 +73,18 @@ public class Movie {
 
     public void setGenres(Set<Genre> genres){
         this.genres = genres;
+    }
+
+    @ManyToMany
+    @JoinTable(
+        name = "movie_actors",
+        joinColumns = @JoinColumn(name = "movie_id"),
+        inverseJoinColumns = @JoinColumn(name = "actor_id")
+    )
+    private Set<Actor> actors = new HashSet<>();
+
+    public Set<Actor> getActors(){
+        return actors;
     }
 
 
