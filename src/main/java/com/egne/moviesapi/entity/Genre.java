@@ -5,8 +5,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import com.fasterxml.jackson.annotation.JsonIgnore;    //vältida JSON infinite loop
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
+
 
 @Entity                                                 
 public class Genre {
@@ -20,7 +21,11 @@ public class Genre {
     @Column(nullable = false, unique = true)
     private String name;
 
-    public Genre() {
+    @ManyToMany(mappedBy = "genres")         //Movie on seose omanik
+    @JsonIgnore
+    private Set<Movie> movies = new HashSet<>();
+
+    public Genre() {                        //GETTERID
     }
 
     public Genre(String name) {
@@ -35,11 +40,13 @@ public class Genre {
         return name;
     }
 
-    public void setName(String name) {
+    public Set<Movie> getMovies(){
+        return movies;
+    }
+
+    public void setName(String name) {      //SETTERID
         this.name = name;
     }
 
-    @ManyToMany(mappedBy = "genres")        //Movie on seose omanik
-    @JsonIgnore
-    private List<Movie> movies = new ArrayList<>();
+    
 }

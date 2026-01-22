@@ -30,6 +30,15 @@ public class GenreController {
         Genre createdGenre = genreService.creatGenre(genre);
         return new ResponseEntity<>(createdGenre, HttpStatus.CREATED);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteGenre(
+        @PathVariable Long id,
+        @RequestParam(defaultValue = "false") boolean force
+    ){
+        genreService.deleteGenre(id, force);
+    }
     
     }
     
