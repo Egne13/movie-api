@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.data.domain.Page;               //Pagination´ile
 
 
-import java.util.List;
 
 @RestController
 @RequestMapping("/api/movies")

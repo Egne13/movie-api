@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.egne</groupId>
-	<artifactId>movies-api</artifactId>
+	<artifactId>movie-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>movies-api</name>
 	<description>Demo project for Spring Boot</description>
