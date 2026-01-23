@@ -8,6 +8,10 @@ import com.egne.moviesapi.repository.GenreRepository;
 import org.springframework.stereotype.Service;
 import com.egne.moviesapi.exception.ResourceNotFoundException;
 
+import org.springframework.data.domain.Page;      //Pagination impordid
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
 import java.util.List;
 
 @Service                          // ütleb Springile, see on äriloogika klass
@@ -90,6 +94,16 @@ public class MovieService {
         movie.getGenres().add(genre);
 
         return movieRepository.save(movie);
+    }
+
+    public Page<Movie> getAllMovies(int page, int size){     //Page (andmed+info), page (mitmes leht, algab 0-st), size (mitu elementi lehel)
+        Pageable pageable = PageRequest.of(page, size);
+        return movieRepository.findAll(pageable);
+    }
+
+    public Page<Movie> searchMoviesByTitle(String title, int page, int size){
+        Pageable pageable = PageRequest.of(page, size);
+        return movieRepository.findByTitleContainingIgnoreCase(title, pageable);
     }
     
 }

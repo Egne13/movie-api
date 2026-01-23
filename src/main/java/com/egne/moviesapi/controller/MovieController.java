@@ -6,6 +6,8 @@ import com.egne.moviesapi.service.MovieService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.data.domain.Page;               //Pagination´ile
+
 
 import java.util.List;
 
@@ -19,9 +21,12 @@ public class MovieController {
         this.movieService = movieService;
     }
 
-    @GetMapping                                           //GET- kõik filmid (200 ok)
-    public List<Movie> getAllMovies(){
-        return movieService.getAllMovies();
+    @GetMapping                                          //GET, kõik filimid, pagination                           
+    public Page<Movie> getAllMovies(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size
+    ){
+        return movieService.getAllMovies(page, size);
     }
 
     @PostMapping                                          //POST- filmi lisamine (201 ok)
@@ -47,12 +52,21 @@ public class MovieController {
         return movieService.updateMovie(id, updatedMovie);
     }
 
-    @PutMapping("/{movieId}/genres/{genreId}")   //URL-s on kaks väärtust
+    @PostMapping("/{movieId}/genres/{genreId}")   //URL-s on kaks väärtust
     public Movie addGenreToMovie(
         @PathVariable Long movieId,               //Spring võtab 1 väärtuse URL-st ja paneb siia
         @PathVariable Long genreId                // Spring võtab 2 väärtuse URL-st ja paneb siia
     ){
         return movieService.addGenreToMovie(movieId, genreId);
+    }
+
+    @GetMapping("/search")                       //API endpoint
+    public Page<Movie> searchMovies(
+        @RequestParam String title,
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size
+    ){
+        return movieService.searchMoviesByTitle(title, page, size);
     }
 
     
