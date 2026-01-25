@@ -68,5 +68,10 @@ public class MovieController {
         return movieService.searchMoviesByTitle(title, page, size);
     }
 
+    @GetMapping("/{id}")
+    public Movie getMovieById(@PathVariable Long id){
+        return movieService.getMovieById(id);
+    }
+
     
 }

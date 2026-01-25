@@ -25,6 +25,12 @@ public class MovieService {
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
     }
+
+    public Movie getMovieById(Long id){
+        return movieRepository.findById(id)
+        .orElseThrow(() -> new RuntimeException("Movie not found with id " + id));
+    }
+    
 // Kui need on olemas, töötab ka controller
     public List<Movie> getAllMovies(){       // küsib andmebaasist kõik filmid
         return movieRepository.findAll();

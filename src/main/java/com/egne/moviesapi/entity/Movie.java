@@ -6,9 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 
 import java.util.Set;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-
 import java.util.HashSet;
 
 
@@ -86,6 +83,19 @@ public class Movie {
     public Set<Actor> getActors(){
         return actors;
     }
+
+    @Override
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Movie)) return false;
+    Movie movie = (Movie) o;
+    return getId() != null && getId().equals(movie.getId());
+}
+
+@Override
+public int hashCode() {
+    return getClass().hashCode();
+}
 
 
 }

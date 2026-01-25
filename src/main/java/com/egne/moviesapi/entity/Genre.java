@@ -48,5 +48,18 @@ public class Genre {
         this.name = name;
     }
 
+    @Override
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Genre)) return false;
+    Genre genre = (Genre) o;
+    return getId() != null && getId().equals(genre.getId());
+    }
+@Override
+public int hashCode() {
+    return getClass().hashCode();
+}
+
+
     
 }

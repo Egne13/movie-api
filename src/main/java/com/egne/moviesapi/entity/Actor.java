@@ -27,9 +27,16 @@ public class Actor {
  @ManyToMany(mappedBy = "actors")
  private Set<Movie> movies = new HashSet<>();
 
+
+ public Actor(String name, LocalDate birDate){
+   this.name = name;
+   this.birthDate = birDate;
+ }
+
  public Set<Movie> getMovies(){
    return movies;
  }
+
 
  public Actor(){
  }
@@ -60,6 +67,21 @@ public class Actor {
 
  public void setMovies(Set<Movie> movies){
    this.movies = movies;
+ }
+
+  @Override
+ public boolean equals(Object o){
+   if (this == o) 
+      return true;
+   if (!(o instanceof Actor))
+      return false;
+   Actor actor = (Actor) o;
+   return id != null && id.equals(actor.id);
+ }
+
+ @Override
+ public int hashCode(){
+   return getClass().hashCode();
  }
     
 }
