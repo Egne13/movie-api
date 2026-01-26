@@ -5,9 +5,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
 
 import java.time.LocalDate;
-
 import java.util.HashSet;
 import java.util.Set;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity                               // JPA tabel
 public class Actor {
@@ -25,6 +26,7 @@ public class Actor {
  private LocalDate birthDate;                   // ISO-8601 kuupäev
 
  @ManyToMany(mappedBy = "actors")
+ @JsonIgnore
  private Set<Movie> movies = new HashSet<>();
 
 

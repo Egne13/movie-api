@@ -6,6 +6,8 @@ import jakarta.validation.constraints.NotBlank;
 
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import java.util.HashSet;
 
 
@@ -56,6 +58,16 @@ public class Movie {
         this.duration = duration;
     }
 
+    public void addActor(Actor actor){     //actor ja genres seostamine moviega.
+        this.actors.add(actor);
+        actor.getMovies().add(this);
+    }
+
+    public void addGenre(Genre genre){
+        this.genres.add(genre);
+        genre.getMovies().add(this);
+    }
+
     @ManyToMany                          //palju filme <-> palju zanre
     @JoinTable(                          //luuakse vahetabel (movie_genres), JoinTable on ainult ühel pool 
         name = "movie_genres",
@@ -78,6 +90,7 @@ public class Movie {
         joinColumns = @JoinColumn(name = "movie_id"),
         inverseJoinColumns = @JoinColumn(name = "actor_id")
     )
+    @JsonIgnore
     private Set<Actor> actors = new HashSet<>();
 
     public Set<Actor> getActors(){
