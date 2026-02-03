@@ -58,6 +58,10 @@ public class Movie {
         this.duration = duration;
     }
 
+    public void setActors(Set<Actor> actors){
+        this.actors = actors;
+    }
+
     public void addActor(Actor actor){     //actor ja genres seostamine moviega.
         this.actors.add(actor);
         actor.getMovies().add(this);
@@ -105,7 +109,7 @@ public boolean equals(Object o) {
     return getId() != null && getId().equals(movie.getId());
 }
 
-@Override
+    @Override
 public int hashCode() {
     return getClass().hashCode();
 }

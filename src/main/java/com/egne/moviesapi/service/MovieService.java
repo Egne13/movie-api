@@ -5,31 +5,41 @@ import com.egne.moviesapi.entity.Actor;
 import com.egne.moviesapi.entity.Genre;
 import com.egne.moviesapi.repository.MovieRepository;
 import com.egne.moviesapi.repository.GenreRepository;
+import com.egne.moviesapi.repository.ActorRepository;
 import org.springframework.stereotype.Service;
 import com.egne.moviesapi.exception.ResourceNotFoundException;
+import com.egne.moviesapi.dto.UpdateMovieActorsRequest;
 
 import org.springframework.data.domain.Page;      //Pagination impordid
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 @Service                          // ütleb Springile, see on äriloogika klass
 public class MovieService {
 
     private final MovieRepository movieRepository;
     private final GenreRepository genreRepository;
+    private final ActorRepository actorRepository;
 
-    public MovieService(MovieRepository movieRepository,
-        GenreRepository genreRepository){
+    public MovieService(
+        MovieRepository movieRepository,
+        GenreRepository genreRepository,
+        ActorRepository actorRepository
+    ){
         this.movieRepository = movieRepository;
         this.genreRepository = genreRepository;
+        this.actorRepository = actorRepository;
     }
 
     public Movie getMovieById(Long id){
         return movieRepository.findById(id)
         .orElseThrow(() -> new RuntimeException("Movie not found with id " + id));
     }
+
     
 // Kui need on olemas, töötab ka controller
     public List<Movie> getAllMovies(){       // küsib andmebaasist kõik filmid
@@ -111,5 +121,30 @@ public class MovieService {
         Pageable pageable = PageRequest.of(page, size);
         return movieRepository.findByTitleContainingIgnoreCase(title, pageable);
     }
+
+    public Movie updateMovieActors(Long movieId, UpdateMovieActorsRequest request){
+
+        Movie movie = movieRepository.findById(movieId)               //leia film andmebaasist, kui ei ole 404
+        .orElseThrow(() ->
+        new ResourceNotFoundException("Movie not found with id " + movieId)
+    );
+    Set<Long> actorIds = request.getActorIds();                       //võta requesti näitlejate ID-d 
+
+    if (actorIds == null){                                     //kui body on tühi või null - eemalda kõik näitlejad
+        movie.getActors().clear();
+        return movieRepository.save(movie);
+    }
+
+    Set<Actor> newActors = new HashSet<> (actorRepository.findAllById(actorIds));     //lae kõik actorid ID järgi
+
+    if (newActors.size() != actorIds.size()){                                        //kui mõni ID ei eksisteeri on viga
+        throw new ResourceNotFoundException("One or more actors not found");
+    }
+    movie.setActors(newActors);                   //asendame filmi näitlejate listi (lisab uued, eemaldab need mida enam pole)
+
+    return movieRepository.save(movie);           //salvestab - tagastab uuendatud filmi
+    
+    }
+
     
 }

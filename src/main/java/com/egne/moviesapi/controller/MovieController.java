@@ -2,11 +2,13 @@ package com.egne.moviesapi.controller;
 
 import com.egne.moviesapi.entity.Movie;
 import com.egne.moviesapi.service.MovieService;
+import com.egne.moviesapi.dto.UpdateMovieActorsRequest;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.data.domain.Page;               //Pagination´ile
+import org.springframework.web.bind.annotation.RequestBody;
 
 
 
@@ -71,6 +73,14 @@ public class MovieController {
     @GetMapping("/{id}")
     public Movie getMovieById(@PathVariable Long id){
         return movieService.getMovieById(id);
+    }
+
+    @PatchMapping("/{id}")
+    public Movie updateMovieActors(
+        @PathVariable Long id,
+        @RequestBody UpdateMovieActorsRequest request
+    ){
+        return movieService.updateMovieActors(id, request);
     }
 
     
