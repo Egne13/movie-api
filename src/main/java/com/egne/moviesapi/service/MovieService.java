@@ -8,6 +8,7 @@ import com.egne.moviesapi.repository.GenreRepository;
 import com.egne.moviesapi.repository.ActorRepository;
 import org.springframework.stereotype.Service;
 import com.egne.moviesapi.exception.ResourceNotFoundException;
+import com.egne.moviesapi.dto.CreateMovieRequest;
 import com.egne.moviesapi.dto.UpdateMovieActorsRequest;
 
 import org.springframework.data.domain.Page;      //Pagination impordid
@@ -117,6 +118,11 @@ public class MovieService {
         return movieRepository.findAll(pageable);
     }
 
+    public Page<Movie> getMoviesByYear(Integer year, int page, int size){
+        Pageable pageable = PageRequest.of(page, size);
+        return movieRepository.findByReleaseYear(year, pageable);
+    }
+
     public Page<Movie> searchMoviesByTitle(String title, int page, int size){
         Pageable pageable = PageRequest.of(page, size);
         return movieRepository.findByTitleContainingIgnoreCase(title, pageable);
@@ -144,6 +150,75 @@ public class MovieService {
 
     return movieRepository.save(movie);           //salvestab - tagastab uuendatud filmi
     
+    }
+
+    public Movie createMovieWithRelation(CreateMovieRequest request){
+
+        Movie movie = new Movie();
+        movie.setTitle(request.getTitle());
+        movie.setReleaseYear(request.getReleaseYear());
+        movie.setDuration(request.getDuration());
+
+        if (request.getGenreIds() != null && !request.getGenreIds().isEmpty()){                   //zanrid
+            Set<Genre> genres = new HashSet<>(genreRepository.findAllById(request.getGenreIds()));
+
+            if (genres.size() != request.getGenreIds().size()){
+                throw new ResourceNotFoundException("One or more genres not found");
+            }
+
+            movie.setGenres(genres);
+        }
+
+        if (request.getActorIds() != null && !request.getActorIds().isEmpty()){
+            Set<Actor> actors = new HashSet<>(actorRepository.findAllById(request.getActorIds()));
+
+            if (actors.size() != request.getActorIds().size()){
+                throw new ResourceNotFoundException("One or more actors not found");
+            }
+
+            movie.setActors(actors);
+        }
+
+        return movieRepository.save(movie);
+
+    }
+
+    public Movie createMovieWithRelations(CreateMovieRequest request){            //Loo film koos näitleja ja zanriga
+
+        Movie movie = new Movie();
+        movie.setTitle(request.getTitle());
+        movie.setReleaseYear(request.getReleaseYear());
+        movie.setDuration(request.getDuration());
+
+        if (request.getGenreIds() != null && !request.getGenreIds().isEmpty()){   //zanr
+            Set<Genre> genres = new HashSet<>(
+                genreRepository.findAllById(request.getGenreIds())
+            );
+
+            if (genres.size() != request.getGenreIds().size()){
+                throw new ResourceNotFoundException("One or more genres not found");
+            }
+
+            movie.setGenres(genres);
+        }
+
+        if (request.getActorIds() != null && !request.getActorIds().isEmpty()){    //näitleja
+            Set<Actor> actors = new HashSet<>(
+                actorRepository.findAllById(request.getActorIds())
+            ); 
+
+            if (actors.size() != request.getActorIds().size()){
+                throw new ResourceNotFoundException("One or more actors not found");
+            }
+
+            movie.setActors(actors);
+        }
+
+        return movieRepository.save(movie);
+    }
+
+    public List<Movie> getMoviesByYear(Integer year){
+        return movieRepository.findByReleaseYear(year);
     }
 
     

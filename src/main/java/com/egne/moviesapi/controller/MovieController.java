@@ -3,12 +3,15 @@ package com.egne.moviesapi.controller;
 import com.egne.moviesapi.entity.Movie;
 import com.egne.moviesapi.service.MovieService;
 import com.egne.moviesapi.dto.UpdateMovieActorsRequest;
+import com.egne.moviesapi.dto.CreateMovieRequest;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.data.domain.Page;               //Pagination´ile
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PostMapping;
+
 
 
 
@@ -23,17 +26,15 @@ public class MovieController {
     }
 
     @GetMapping                                          //GET, kõik filimid, pagination                           
-    public Page<Movie> getAllMovies(
+    public Page<Movie> getMovies(
         @RequestParam(defaultValue = "0") int page,
-        @RequestParam(defaultValue = "10") int size
+        @RequestParam(defaultValue = "10") int size,
+        @RequestParam(required = false) Integer year
     ){
+        if (year != null){
+            return movieService.getMoviesByYear(year, page, size);
+        }
         return movieService.getAllMovies(page, size);
-    }
-
-    @PostMapping                                          //POST- filmi lisamine (201 ok)
-    @ResponseStatus(HttpStatus.CREATED)
-    public Movie createMovie(@RequestBody Movie movie){   //RequestBody ütleb Springile- Võta JSON body ja tee sellest Movie objekt
-        return movieService.createMovie(movie);
     }
 
     @DeleteMapping("/{id}")
@@ -75,7 +76,7 @@ public class MovieController {
         return movieService.getMovieById(id);
     }
 
-    @PatchMapping("/{id}")
+    @PatchMapping("/{id}/actors")
     public Movie updateMovieActors(
         @PathVariable Long id,
         @RequestBody UpdateMovieActorsRequest request
@@ -83,5 +84,14 @@ public class MovieController {
         return movieService.updateMovieActors(id, request);
     }
 
+    @PostMapping                                          //POST- endpoint, loo film koos näitleja ja zanriga
+    @ResponseStatus(HttpStatus.CREATED)
+    public Movie createMovie(@RequestBody CreateMovieRequest request){
+        return movieService.createMovieWithRelations(request);
+    }
     
-}
+    }
+    
+
+    
+

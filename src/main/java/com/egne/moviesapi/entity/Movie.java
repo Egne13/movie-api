@@ -6,8 +6,6 @@ import jakarta.validation.constraints.NotBlank;
 
 import java.util.Set;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import java.util.HashSet;
 
 
@@ -88,13 +86,13 @@ public class Movie {
         this.genres = genres;
     }
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
         name = "movie_actors",
         joinColumns = @JoinColumn(name = "movie_id"),
         inverseJoinColumns = @JoinColumn(name = "actor_id")
     )
-    @JsonIgnore
+    
     private Set<Actor> actors = new HashSet<>();
 
     public Set<Actor> getActors(){
