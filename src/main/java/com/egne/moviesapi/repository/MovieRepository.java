@@ -15,6 +15,8 @@ public interface MovieRepository extends JpaRepository<Movie, Long> {
 
     Page<Movie> findByReleaseYear(Integer releaseYear, Pageable pageable);   //otsi filmi aasta järgi
 
+    Page<Movie> findByGenres_Id(Long genreId, Pageable pageable);          //otsi zanri järgi filmi
+
     Page<Movie> findByTitleContainingIgnoreCase(String title, Pageable pageable);    //pagination, otsi filmi pealkirja järgi
     
 }

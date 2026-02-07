@@ -12,6 +12,9 @@ import org.springframework.data.domain.Page;               //Pagination´ile
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import java.util.Set;
+import com.egne.moviesapi.entity.Actor;
+
 
 
 
@@ -29,10 +32,14 @@ public class MovieController {
     public Page<Movie> getMovies(
         @RequestParam(defaultValue = "0") int page,
         @RequestParam(defaultValue = "10") int size,
-        @RequestParam(required = false) Integer year
+        @RequestParam(required = false) Integer year,
+        @RequestParam(required = false) Long genre
     ){
         if (year != null){
             return movieService.getMoviesByYear(year, page, size);
+        }
+        if (genre != null){
+            return movieService.getMoviesByGenre(genre, page, size);
         }
         return movieService.getAllMovies(page, size);
     }
@@ -88,6 +95,11 @@ public class MovieController {
     @ResponseStatus(HttpStatus.CREATED)
     public Movie createMovie(@RequestBody CreateMovieRequest request){
         return movieService.createMovieWithRelations(request);
+    }
+
+    @GetMapping("/{id}/actors")                                     //ainult näitlejate nimed
+    public Set<Actor> getMovieActors(@PathVariable Long id){
+        return movieService.getMovieActors(id);
     }
     
     }

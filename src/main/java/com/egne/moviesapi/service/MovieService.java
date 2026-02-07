@@ -221,5 +221,19 @@ public class MovieService {
         return movieRepository.findByReleaseYear(year);
     }
 
+    public Page<Movie> getMoviesByGenre(Long genreId, int page, int size){
+        Pageable pageable = PageRequest.of(page, size);
+        return movieRepository.findByGenres_Id(genreId, pageable);
+    }
+
+    public Set<Actor> getMovieActors(Long movieId){
+
+        Movie movie = movieRepository.findById(movieId)
+        .orElseThrow(() ->
+        new ResourceNotFoundException("Movie not found with id " + movieId)
+    );
+    return movie.getActors();
+    }
+
     
 }
