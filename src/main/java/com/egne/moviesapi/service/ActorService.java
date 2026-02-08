@@ -7,7 +7,10 @@ import com.egne.moviesapi.repository.ActorRepository;
 import com.egne.moviesapi.repository.MovieRepository;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
 import java.util.Set;
 
 
@@ -28,10 +31,6 @@ public class ActorService {
         return actorRepository.save(actor);
     }
 
-                  //READ- kõik näitlejad
-    public List<Actor> getAllActors(){
-        return actorRepository.findAll();
-    }
 
                   //READ- üks näitleja ID järgi
     public Actor getActorById(Long id){
@@ -96,5 +95,15 @@ public class ActorService {
 
         return actor.getMovies();
     }
-    
+
+    public Page<Actor> searchActorsByName(String name, int page, int size){
+        Pageable pageable = PageRequest.of(page, size);
+        return actorRepository.findByNameContainingIgnoreCase(name, pageable);
+    }
+
+    public Page<Actor> getAllActors(int page, int size){    //READ, kõik näitlejad, plaginatsioon
+        Pageable pageable = PageRequest.of(page, size);
+        return actorRepository.findAll(pageable);
+
+    }
 }

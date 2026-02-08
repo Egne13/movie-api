@@ -3,11 +3,15 @@ package com.egne.moviesapi.controller;
 import com.egne.moviesapi.entity.Actor;
 import com.egne.moviesapi.entity.Movie;
 import com.egne.moviesapi.service.ActorService;
+
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.Set;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController                            //ütleb Springile, see klass võtab vastu HTTP päringu JSON
 @RequestMapping("/api/actors")
@@ -25,10 +29,21 @@ public class ActorController {
         return actorService.createActor(actor);
     }
 
-    @GetMapping                                //GET- kõik näitlejad
-    public List<Actor> getAllActors(){
-        return actorService.getAllActors();
+    @GetMapping                                //GET kõik näitlejad, plaginatsioon ja nime järgi otsimine
+    public Page<Actor> getActors(
+        @RequestParam(defaultValue = "0") int page,
+        @RequestParam(defaultValue = "10") int size,
+        @RequestParam(required = false) String name
+    ){
+        if (name != null){
+            return actorService.searchActorsByName(name, page, size);
+        }
+        return actorService.getAllActors(page,size);
     }
+    public String getMethodName(@RequestParam String param) {
+        return new String();
+    }
+    
 
     @GetMapping("/{id}")                       //GET- üks näitleja ID järgi
     public Actor getActorById(@PathVariable Long id){
