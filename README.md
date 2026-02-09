@@ -145,7 +145,7 @@ curl -X GET http://localhost:8080/api/actors/1/movies
 | GET | /api/genres | Get all genres |
 | GET | /api/genres/{id} | Get genre by ID |
 | POST | /api/genres | Create a new genre |
-| DELETE | /api/genres/{id} | Delete genre |
+| DELETE | /api/genres/{id} | Delete genre | 
    ```
 
 2. Build and run the application using Maven
@@ -169,6 +169,17 @@ curl -X GET http://localhost:8080/api/actors/1/movies
 | GET movies for actor | GET http://localhost:8080/api/actors/1/movies |
 
 **Note:** In Postman, set Content-Type: application/json for POST/PUT requests and include JSON body as required.
+
+**Delete behavior** 
+DELETE endpoints permenently removes data from the database. The application uses a persistent SQLite database. Restarting the application does not restore deleted data.
+
+## Postman Collection
+
+You can import and run the API collection in Postman.
+
+- Import from file:
+  1. Download the collection file `movie-api.postman_collection.json.json` from this repository.
+  2. In Postman click **Import → File** and select the downloaded file.
 
 # Written by
 
